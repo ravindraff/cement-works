@@ -3,197 +3,2350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kukatpally Building Materials | Paint, Cement, Naparai & Electricals</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>BuildMitra | Building Materials & Construction Showroom — Madhira, Telangana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: {
+              950: '#111419',
+              900: '#181C23',
+              800: '#1E242B',
+              700: '#2A323D',
+            },
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; color: #181C23; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F3F4F6; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .chat-bubble-enter { animation: slideUpFade 0.22s ease-out forwards; }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="antialiased selection:bg-brand-500 selection:text-white">
 
-  <!-- Header -->
-  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight text-amber-400">SRI SAI BUILDING MATERIALS</h1>
-        <p class="text-xs text-slate-300">Kukatpally & KPHB • Same-Day Site Delivery</p>
-      </div>
-      <a href="tel:+919876543210" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-4 py-2 rounded-lg text-sm">
-        Call Store
-      </a>
-    </div>
-  </header>
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-slate-800 to-slate-900 text-white py-12 px-4">
-    <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Paint, Cement, Naparai & Electricals Under One Roof</h2>
-      <p class="text-slate-300 max-w-2xl mx-auto mb-6">
-        Select your required quantities below and send your material list directly to our WhatsApp for an instant bulk quote with transport charges.
-      </p>
-      <a href="#catalog" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3 rounded-lg inline-block">
-        Build Your Quote List
-      </a>
-    </div>
-  </section>
-
-  <!-- Product Catalog & Quote Builder -->
-  <main id="catalog" class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-    
-    <!-- Categories (2 Columns) -->
-    <div class="lg:col-span-2 space-y-8">
-      
-      <!-- 1. Paints -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">1. Paints & Primers</h3>
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Interior Emulsion Paint (20L Bucket)</p>
-              <p class="text-xs text-slate-500">Asian Paints / Birla Opus</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Buckets)" data-item="Interior Emulsion Paint (20L)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Exterior Weatherproof Paint (20L Bucket)</p>
-              <p class="text-xs text-slate-500">All-weather UV protection</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Buckets)" data-item="Exterior Paint (20L)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Wall Putty (40 kg Bag)</p>
-              <p class="text-xs text-slate-500">Birla White / JK Wall Putty</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Bags)" data-item="Wall Putty (40kg Bag)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Cement -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">2. Cement (50 kg Bags)</h3>
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">OPC 53 Grade Cement</p>
-              <p class="text-xs text-slate-500">UltraTech / Maha / Bharathi (Structural work)</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Bags)" data-item="OPC 53 Grade Cement (50kg)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">PPC Cement</p>
-              <p class="text-xs text-slate-500">Plastering & Brickwork</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Bags)" data-item="PPC Cement (50kg)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Naparai -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">3. Naparai (Tandur Natural Stone)</h3>
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Tandur Grey / Blue Naparai Slabs (Rough)</p>
-              <p class="text-xs text-slate-500">For parking, setback & outdoor flooring</p>
-            </div>
-            <input type="number" min="0" placeholder="Sq. Ft." data-item="Tandur Grey/Blue Naparai Rough (Sq. Ft.)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Tandur Polished Stone Slabs</p>
-              <p class="text-xs text-slate-500">Smooth finish for utility & steps</p>
-            </div>
-            <input type="number" min="0" placeholder="Sq. Ft." data-item="Tandur Polished Stone (Sq. Ft.)" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Electrical Items -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-        <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">4. Electrical Supplies</h3>
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">FR PVC Insulated Copper Wire (90m Coil)</p>
-              <p class="text-xs text-slate-500">Finolex / Polycab (1.5 / 2.5 / 4.0 sq mm)</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Coils)" data-item="Copper Wire 90m Coil" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Heavy Gauge PVC Conduit Pipes (3m)</p>
-              <p class="text-xs text-slate-500">Sudhakar / Ashirvad (20mm / 25mm)</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Pipes)" data-item="PVC Conduit Pipes" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="font-medium">Modular Switches & Plates Set</p>
-              <p class="text-xs text-slate-500">Legrand / Anchor Roma</p>
-            </div>
-            <input type="number" min="0" placeholder="Qty (Boxes)" data-item="Modular Switches Set" class="qty-input w-28 border rounded-lg px-3 py-1.5 text-sm" />
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Sticky WhatsApp Quote Box (1 Column) -->
-    <div class="lg:col-span-1">
-      <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200 sticky top-24">
-        <h3 class="text-lg font-bold text-slate-900 mb-2">Request Instant Quote</h3>
-        <p class="text-xs text-slate-500 mb-4">Enter your delivery area in Hyderabad and send your list directly to our counter.</p>
-        
-        <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Area / Site Location</label>
-        <input type="text" id="location" placeholder="e.g., KPHB Phase 9, Miyapur, Bachupally" class="w-full border rounded-lg px-3 py-2 text-sm mb-3" />
-
-        <label class="block text-xs font-semibold text-slate-700 mb-1">Additional Notes / Brands</label>
-        <textarea id="notes" rows="2" placeholder="e.g., Need UltraTech OPC 53 and 2.5mm Finolex wire" class="w-full border rounded-lg px-3 py-2 text-sm mb-4"></textarea>
-
-        <button onclick="sendWhatsAppQuote()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition shadow">
-          Send List on WhatsApp
-        </button>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 text-xs py-6 text-center mt-12">
-    <p>© 2026 Sri Sai Building Materials • Kukatpally, Hyderabad • GST Registered Dealer</p>
-  </footer>
+  <!-- Main Application Root -->
+  <div id="app"></div>
 
   <script>
-    function sendWhatsAppQuote() {
-      const phone = "919876543210"; // Replace with your WhatsApp number
-      const inputs = document.querySelectorAll('.qty-input');
-      const location = document.getElementById('location').value.trim();
-      const notes = document.getElementById('notes').value.trim();
-      
-      let itemsList = [];
-      inputs.forEach(input => {
-        const qty = parseInt(input.value);
-        if (qty > 0) {
-          itemsList.push(`• ${input.dataset.item}: *${qty}*`);
-        }
-      });
+    /**
+     * =========================================================================
+     * BUILDMITRA CORE DATA STORE, SEED DATA & PERSISTENCE LAYER
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      BUSINESS: 'buildmitra_business_v1',
+      CATEGORIES: 'buildmitra_categories_v1',
+      BRANDS: 'buildmitra_brands_v1',
+      PRODUCTS: 'buildmitra_products_v1',
+      LEADS: 'buildmitra_leads_v1',
+      ADMIN_SESSION: 'buildmitra_admin_auth_v1'
+    };
 
-      if (itemsList.length === 0) {
-        alert("Please enter a quantity for at least one item.");
-        return;
+    // High-contrast custom SVG illustrations for seed products (zero external broken image URLs)
+    function createProductIllustration(type, accentColor = '#F97316', label = '') {
+      const svgs = {
+        cement: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#1E242B"/>
+          <circle cx="320" cy="50" r="90" fill="${accentColor}" opacity="0.14"/>
+          <rect x="115" y="42" width="170" height="196" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+          <rect x="115" y="88" width="170" height="58" fill="${accentColor}"/>
+          <rect x="135" y="58" width="130" height="14" rx="4" fill="#1E242B" opacity="0.8"/>
+          <text x="200" y="123" font-family="sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" text-anchor="middle">${label || 'CEMENT'}</text>
+          <rect x="145" y="164" width="110" height="10" rx="4" fill="#94A3B8"/>
+          <rect x="160" y="184" width="80" height="10" rx="4" fill="#CBD5E1"/>
+          <path d="M115 56 L130 42 M285 56 L270 42 M115 224 L130 238 M285 224 L270 238" stroke="#64748B" stroke-width="3"/>
+        </svg>`,
+        poles: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#181C23"/>
+          <rect x="0" y="215" width="400" height="65" fill="#2A323D"/>
+          <polygon points="105,225 122,40 138,40 150,225" fill="#CBD5E1"/>
+          <polygon points="185,225 200,32 216,32 228,225" fill="#E2E8F0"/>
+          <polygon points="265,225 278,48 292,48 304,225" fill="#94A3B8"/>
+          <rect x="90" y="72" width="225" height="8" rx="3" fill="${accentColor}"/>
+          <circle cx="129" cy="60" r="3" fill="#475569"/><circle cx="208" cy="54" r="3" fill="#475569"/><circle cx="285" cy="66" r="3" fill="#475569"/>
+          <text x="200" y="253" font-family="sans-serif" font-weight="700" font-size="15" fill="#F8FAFC" text-anchor="middle">${label || 'RCC & CONCRETE POLES'}</text>
+        </svg>`,
+        electrical: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#1E242B"/>
+          <rect x="105" y="45" width="190" height="190" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4"/>
+          <rect x="125" y="65" width="150" height="150" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="145" y="88" width="42" height="72" rx="6" fill="#1E242B"/>
+          <rect x="151" y="96" width="30" height="26" rx="3" fill="${accentColor}"/>
+          <rect x="213" y="88" width="42" height="72" rx="6" fill="#1E242B"/>
+          <rect x="219" y="126" width="30" height="26" rx="3" fill="#94A3B8"/>
+          <path d="M198 180 L206 165 L199 165 L204 152 L192 169 L199 169 Z" fill="${accentColor}"/>
+        </svg>`,
+        wires: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#181C23"/>
+          <circle cx="200" cy="140" r="88" fill="none" stroke="${accentColor}" stroke-width="18"/>
+          <circle cx="200" cy="140" r="68" fill="none" stroke="#EF4444" stroke-width="14"/>
+          <circle cx="200" cy="140" r="50" fill="none" stroke="#3B82F6" stroke-width="12"/>
+          <circle cx="200" cy="140" r="34" fill="#1E242B" stroke="#EAB308" stroke-width="8"/>
+          <rect x="135" y="124" width="130" height="32" rx="6" fill="#FFFFFF"/>
+          <text x="200" y="145" font-family="sans-serif" font-weight="800" font-size="13" fill="#181C23" text-anchor="middle">${label || 'FR WIRES & CABLES'}</text>
+        </svg>`,
+        paints: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#1E242B"/>
+          <rect x="125" y="75" width="150" height="155" rx="12" fill="#FFFFFF"/>
+          <rect x="118" y="64" width="164" height="20" rx="6" fill="#CBD5E1"/>
+          <path d="M125 84 L275 84 L275 135 Q255 152 240 130 Q222 108 205 142 Q185 170 168 134 Q148 106 125 138 Z" fill="${accentColor}"/>
+          <path d="M135 64 Q200 18 265 64" fill="none" stroke="#94A3B8" stroke-width="5"/>
+          <text x="200" y="196" font-family="sans-serif" font-weight="800" font-size="16" fill="#181C23" text-anchor="middle">${label || 'EMULSION PAINT'}</text>
+        </svg>`,
+        stones: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#181C23"/>
+          <polygon points="85,195 165,65 315,65 235,195" fill="#334155" stroke="#94A3B8" stroke-width="3"/>
+          <polygon points="105,215 185,85 335,85 255,215" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+          <path d="M150 185 Q205 145 245 165 T305 110" fill="none" stroke="#94A3B8" stroke-width="3" opacity="0.6"/>
+          <path d="M135 150 Q195 125 270 135" fill="none" stroke="${accentColor}" stroke-width="2.5" opacity="0.7"/>
+          <text x="215" y="248" font-family="sans-serif" font-weight="700" font-size="14" fill="#F8FAFC" text-anchor="middle">${label || 'GRANITE & MARBLE SLABS'}</text>
+        </svg>`,
+        other: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+          <rect width="400" height="280" fill="#1E242B"/>
+          <rect x="95" y="150" width="95" height="45" rx="6" fill="${accentColor}"/>
+          <rect x="205" y="150" width="95" height="45" rx="6" fill="#EA580C"/>
+          <rect x="150" y="98" width="95" height="45" rx="6" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="200" y="232" font-family="sans-serif" font-weight="700" font-size="14" fill="#F8FAFC" text-anchor="middle">${label || 'BUILDING MATERIALS'}</text>
+        </svg>`
+      };
+      const raw = svgs[type] || svgs.other;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(raw)}`;
+    }
+
+    const DEFAULT_BUSINESS = {
+      name: 'BuildMitra',
+      tagline: 'Building Materials & Construction Showroom',
+      about: 'Located in the heart of Madhira, Khammam District, BuildMitra is a trusted one-stop construction materials showroom serving homeowners, civil contractors, engineers, and builders across Madhira, Wyra, Bonakal, Chintakani, and surrounding villages. From foundation cement and RCC fencing poles to electrical fittings, branded wires, decorative paints, and polished granite, we help you source genuine materials with transparent guidance.',
+      address: 'Main Road, Near Bus Stand Junction, Madhira, Khammam District, Telangana - 507203',
+      phone: '+91 98490 54321',
+      whatsapp: '919849054321',
+      workingHours: 'Mon – Sat: 8:30 AM – 8:30 PM | Sun: 9:00 AM – 2:00 PM',
+      mapsEmbedUrl: 'https://www.google.com/maps?q=Madhira,Telangana+507203&output=embed',
+      mapsLink: 'https://www.google.com/maps/search/?api=1&query=Madhira+Telangana+507203'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat-cement', name: 'Cement', description: 'OPC Cement, PPC Cement, PSC Cement and popular cement brands for foundations, slabs & plastering.', icon: 'cement' },
+      { id: 'cat-poles', name: 'Poles', description: 'Cement poles, RCC poles, fencing poles and heavy-duty concrete poles for farms & plots.', icon: 'poles' },
+      { id: 'cat-electrical', name: 'Electrical Items', description: 'Modular switches, sockets, MCBs, distribution boards and electrical accessories.', icon: 'electrical' },
+      { id: 'cat-wires', name: 'Wires & Cables', description: 'House wiring FR/FRLS cables, multi-strand electrical wires and industrial cables.', icon: 'wires' },
+      { id: 'cat-paints', name: 'Paints', description: 'Interior & exterior emulsions, wall primers, waterproofing coats and painting accessories.', icon: 'paints' },
+      { id: 'cat-stones', name: 'Stones', description: 'Polished granite slabs, marble flooring, construction stones and decorative cladding.', icon: 'stones' },
+      { id: 'cat-other', name: 'Other Building Materials', description: 'TMT steel bars, waterproof compounds, wall putty, tiles adhesive & construction essentials.', icon: 'other' }
+    ];
+
+    const DEFAULT_BRANDS = [
+      'UltraTech Cement',
+      'Maha Cement',
+      'Bharathi Cement',
+      'Finolex Cables',
+      'Polycab',
+      'Havells',
+      'Legrand',
+      'Asian Paints',
+      'Berger Paints'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'OPC 53 Grade Structural Cement (50 kg Bag)',
+        category: 'Cement',
+        brand: 'UltraTech Cement',
+        price: '₹395 / bag',
+        stock: 'In Stock',
+        image: createProductIllustration('cement', '#F97316', 'OPC 53 GRADE')
+      },
+      {
+        id: 'prod-2',
+        name: 'PPC Roof & Plastering Cement (50 kg Bag)',
+        category: 'Cement',
+        brand: 'Maha Cement',
+        price: '₹375 / bag',
+        stock: 'In Stock',
+        image: createProductIllustration('cement', '#EA580C', 'PPC CEMENT')
+      },
+      {
+        id: 'prod-3',
+        name: 'PSC Slag Cement for Foundation & Masonry',
+        category: 'Cement',
+        brand: 'Bharathi Cement',
+        price: '',
+        stock: '',
+        image: createProductIllustration('cement', '#0284C7', 'PSC CEMENT')
+      },
+      {
+        id: 'prod-4',
+        name: 'Heavy-Duty RCC Fencing Pole (7 ft / 8 ft)',
+        category: 'Poles',
+        brand: 'BuildMitra Precast',
+        price: '₹420 / piece',
+        stock: 'In Stock',
+        image: createProductIllustration('poles', '#F97316', 'RCC FENCING POLE')
+      },
+      {
+        id: 'prod-5',
+        name: 'Reinforced Concrete Boundary & Farm Pole',
+        category: 'Poles',
+        brand: 'BuildMitra Precast',
+        price: '',
+        stock: '',
+        image: createProductIllustration('poles', '#10B981', 'CONCRETE POLE')
+      },
+      {
+        id: 'prod-6',
+        name: 'Modular Switches, 6A/16A Sockets & Plates',
+        category: 'Electrical Items',
+        brand: 'Legrand',
+        price: '',
+        stock: 'In Stock',
+        image: createProductIllustration('electrical', '#F97316', 'SWITCHES & SOCKETS')
+      },
+      {
+        id: 'prod-7',
+        name: 'SPN / TPN MCBs & Metal Distribution Boards',
+        category: 'Electrical Items',
+        brand: 'Havells',
+        price: '',
+        stock: '',
+        image: createProductIllustration('electrical', '#DC2626', 'MCB & DB BOX')
+      },
+      {
+        id: 'prod-8',
+        name: 'FR PVC Insulated House Wiring Cable (90m Coil)',
+        category: 'Wires & Cables',
+        brand: 'Finolex Cables',
+        price: '₹1,890 / coil',
+        stock: 'In Stock',
+        image: createProductIllustration('wires', '#F97316', 'FINOLEX 1.5 SQMM')
+      },
+      {
+        id: 'prod-9',
+        name: 'FRLS Multi-Strand House & Industrial Wires',
+        category: 'Wires & Cables',
+        brand: 'Polycab',
+        price: '',
+        stock: '',
+        image: createProductIllustration('wires', '#2563EB', 'POLYCAB FRLS')
+      },
+      {
+        id: 'prod-10',
+        name: 'Apex Weatherproof Exterior Emulsion (20L)',
+        category: 'Paints',
+        brand: 'Asian Paints',
+        price: '',
+        stock: 'In Stock',
+        image: createProductIllustration('paints', '#F97316', 'EXTERIOR EMULSION')
+      },
+      {
+        id: 'prod-11',
+        name: 'Interior Acrylic Primer & Silk Emulsion',
+        category: 'Paints',
+        brand: 'Berger Paints',
+        price: '',
+        stock: '',
+        image: createProductIllustration('paints', '#8B5CF6', 'INTERIOR PRIMER')
+      },
+      {
+        id: 'prod-12',
+        name: 'Khammam Black & Lakha Red Polished Granite Slabs',
+        category: 'Stones',
+        brand: '',
+        price: '₹95 / sq. ft.',
+        stock: 'In Stock',
+        image: createProductIllustration('stones', '#F97316', 'POLISHED GRANITE')
+      },
+      {
+        id: 'prod-13',
+        name: 'White Marble Flooring & Decorative Wall Stones',
+        category: 'Stones',
+        brand: '',
+        price: '',
+        stock: '',
+        image: createProductIllustration('stones', '#0EA5E9', 'MARBLE & STONES')
+      }
+    ];
+
+    const DEFAULT_LEADS = [
+      {
+        id: 'lead-101',
+        customerName: 'Ramesh Babu Koneru',
+        mobileNumber: '9848123456',
+        whatsappNumber: '9848123456',
+        productCategory: 'Cement',
+        productName: 'OPC 53 Grade Structural Cement (50 kg Bag)',
+        preferredBrand: 'UltraTech Cement',
+        quantity: '250',
+        unit: 'bags',
+        deliveryLocation: 'Wyra Road, Madhira',
+        requirementType: 'Bulk Order',
+        expectedPurchaseDate: 'Within 3 days',
+        notes: 'Need delivery near slab casting site before Friday morning.',
+        priority: 'Hot',
+        status: 'Quotation Shared',
+        enquiryDate: '2026-12-05',
+        summary: 'Contractor Ramesh Babu requires 250 bags of UltraTech OPC 53 Grade Cement delivered to Wyra Road, Madhira within 3 days for slab casting. High-intent bulk order.',
+        chatHistory: [
+          { sender: 'assistant', text: 'Namaste! Welcome to BuildMitra Madhira. How can I help you with your building material requirements today?' },
+          { sender: 'user', text: 'Hi, I need 250 bags of UltraTech OPC 53 cement for slab work at Wyra Road, Madhira.' },
+          { sender: 'assistant', text: 'Sure thing! Our team will contact you shortly to confirm the price, availability and other details. May I have your good name and mobile number so our Madhira showroom team can call you with the best bulk quote?' },
+          { sender: 'user', text: 'Ramesh Babu Koneru, 9848123456. Need it within 3 days.' }
+        ]
+      },
+      {
+        id: 'lead-102',
+        customerName: 'Srinivas Rao Mandala',
+        mobileNumber: '9701456789',
+        whatsappNumber: '9701456789',
+        productCategory: 'Poles',
+        productName: 'Heavy-Duty RCC Fencing Pole (7 ft / 8 ft)',
+        preferredBrand: 'BuildMitra Precast',
+        quantity: '120',
+        unit: 'pieces',
+        deliveryLocation: 'Bonakal Mandal',
+        requirementType: 'Bulk Order',
+        expectedPurchaseDate: 'Next week',
+        notes: 'Enquiring for agricultural land boundary fencing.',
+        priority: 'Warm',
+        status: 'Contacted',
+        enquiryDate: '2026-12-04',
+        summary: 'Srinivas Rao is planning agricultural plot fencing at Bonakal Mandal next week and enquired for 120 pieces of 7ft/8ft RCC fencing poles.',
+        chatHistory: [
+          { sender: 'assistant', text: 'Namaste! Welcome to BuildMitra Madhira. What construction materials are you looking for?' },
+          { sender: 'user', text: 'Looking for 120 RCC fencing poles for my farm near Bonakal next week. My name is Srinivas Rao, 9701456789.' },
+          { sender: 'assistant', text: 'Thank you Srinivas garu! Our team will contact you shortly to confirm the price, availability and other details.' }
+        ]
+      },
+      {
+        id: 'lead-103',
+        customerName: 'Kavitha Reddy',
+        mobileNumber: '9121334455',
+        whatsappNumber: '9121334455',
+        productCategory: 'Paints',
+        productName: 'Apex Weatherproof Exterior Emulsion (20L)',
+        preferredBrand: 'Asian Paints',
+        quantity: '4',
+        unit: 'buckets',
+        deliveryLocation: 'Madhira Town',
+        requirementType: 'Retail',
+        expectedPurchaseDate: 'End of this month',
+        notes: 'Just checking available paint brands for new house painting.',
+        priority: 'Cold',
+        status: 'New',
+        enquiryDate: '2026-12-06',
+        summary: 'Homeowner Kavitha Reddy in Madhira Town is exploring Asian Paints exterior emulsion options for painting at the end of this month.',
+        chatHistory: [
+          { sender: 'assistant', text: 'Namaste! Welcome to BuildMitra Madhira. How may I assist you today?' },
+          { sender: 'user', text: 'Do you keep Asian Paints exterior emulsion? Planning painting later this month. Kavitha Reddy, 9121334455.' }
+        ]
+      }
+    ];
+
+    // Load or initialize persistent storage
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return JSON.parse(JSON.stringify(fallback));
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast('Storage limit reached. Try using smaller product images.', 'error');
+      }
+    }
+
+    // Global Reactive App State
+    const state = {
+      business: loadStore(STORAGE_KEYS.BUSINESS, DEFAULT_BUSINESS),
+      categories: loadStore(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES),
+      brands: loadStore(STORAGE_KEYS.BRANDS, DEFAULT_BRANDS),
+      products: loadStore(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+      leads: loadStore(STORAGE_KEYS.LEADS, DEFAULT_LEADS),
+      isAdminAuthenticated: sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true',
+
+      // Navigation & UI state
+      currentView: 'public', // 'public' | 'admin-login' | 'admin-dashboard'
+      adminTab: 'overview', // 'overview' | 'leads' | 'catalogue'
+      selectedCategoryFilter: 'All',
+      selectedBrandFilter: 'All',
+      productSearchQuery: '',
+
+      // Admin Lead filters & selection
+      leadSearchQuery: '',
+      leadPriorityFilter: 'All',
+      leadStatusFilter: 'All',
+      selectedLeadId: null,
+
+      // Admin Catalogue editing state
+      editingProductId: null,
+      productForm: {
+        name: '',
+        category: 'Cement',
+        brand: '',
+        price: '',
+        stock: '',
+        image: ''
+      },
+      newCategoryName: '',
+      newCategoryDesc: '',
+      newBrandName: '',
+
+      // AI Chat Assistant State
+      chatOpen: false,
+      chatLoading: false,
+      chatInput: '',
+      chatMessages: [
+        {
+          sender: 'assistant',
+          text: 'Namaste! Welcome to BuildMitra, Madhira. I am BuildMitra Assistant. Whether you need Cement, RCC Poles, Electrical Items, Wires, Paints, or Granite Stones, tell me what you are looking for and I will gladly help you!'
+        }
+      ],
+      leadDraft: {
+        customerName: '',
+        mobileNumber: '',
+        whatsappNumber: '',
+        productCategory: '',
+        productName: '',
+        preferredBrand: '',
+        quantity: '',
+        unit: '',
+        deliveryLocation: '',
+        requirementType: '',
+        expectedPurchaseDate: '',
+        notes: ''
+      },
+      leadSavedInSession: false,
+      lastSavedLeadSummary: null
+    };
+
+    /**
+     * =========================================================================
+     * UTILITY HELPERS
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-charcoal-800' : 'bg-emerald-600';
+      el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function validateIndianPhone(phone) {
+      if (!phone) return false;
+      const cleaned = String(phone).replace(/[\s\-+()]/g, '');
+      // Accepts 10 digits starting with 6-9, or 91 followed by 10 digits starting with 6-9
+      return /^(?:91)?[6-9]\d{9}$/.test(cleaned);
+    }
+
+    function normalizePhone(phone) {
+      const cleaned = String(phone || '').replace(/\D/g, '');
+      if (cleaned.length === 12 && cleaned.startsWith('91')) return cleaned.slice(2);
+      return cleaned;
+    }
+
+    function buildWhatsAppUrl(phoneDigits, message) {
+      const clean = String(phoneDigits || '').replace(/\D/g, '');
+      const formatted = clean.length === 10 ? `91${clean}` : clean;
+      return `https://wa.me/${formatted}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getBrandLogoSvg() {
+      return `
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="11" fill="#F97316"/>
+          <path d="M11 21L22 11L33 21V33H25V25H19V33H11V21Z" fill="#FFFFFF"/>
+          <rect x="20" y="16" width="4" height="4" rx="1" fill="#181C23"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * BUILDMITRA AI ASSISTANT (GEMINI API + STRICT GUARDRAILS + LEAD EXTRACTOR)
+     * =========================================================================
+     */
+    const MANDATORY_BULK_SPEC_PHRASE = "Our team will contact you shortly to confirm the price, availability and other details.";
+
+    function buildGroundedSystemPrompt() {
+      const catalogueLines = state.products.map(p => {
+        const parts = [`- ${p.name} (Category: ${p.category})`];
+        if (p.brand) parts.push(`Brand: ${p.brand}`);
+        if (p.price) parts.push(`Price: ${p.price}`);
+        if (p.stock) parts.push(`Stock: ${p.stock}`);
+        return parts.join(' | ');
+      }).join('\n');
+
+      const categoriesList = state.categories.map(c => c.name).join(', ');
+      const brandsList = state.brands.join(', ') || 'None configured';
+
+      return `You are "BuildMitra Assistant", a polite, helpful, and trustworthy showroom assistant for BuildMitra, a building materials supplier and construction materials showroom in Madhira, Telangana.
+
+BUSINESS DETAILS (ONLY USE THIS INFORMATION):
+- Business Name: ${state.business.name}
+- Address: ${state.business.address}
+- Phone: ${state.business.phone}
+- Working Hours: ${state.business.workingHours}
+- Available Categories: ${categoriesList}
+- Available Brands: ${brandsList}
+- Admin-Entered Product Catalogue:
+${catalogueLines || 'No products listed yet.'}
+
+STRICT RULES YOU MUST OBEY WITHOUT EXCEPTION:
+1. Greet and converse in warm, friendly Indian English (use natural phrasing like "Sure", "Certainly", "Thank you").
+2. ONLY answer questions about available products, brands, prices, and business timings using the exact BUSINESS DETAILS and Admin-Entered Product Catalogue above.
+3. NEVER invent product prices, discounts, stock availability, or technical specifications. If a product has no price listed above, do NOT guess a price. If stock is not listed above, do NOT claim it is in stock.
+4. NEVER promise delivery dates without confirmation.
+5. Whenever the user asks about bulk orders, special pricing, quotations, stock availability, or technical specifications, you MUST include this exact sentence in your reply:
+"${MANDATORY_BULK_SPEC_PHRASE}"
+6. If the visitor asks anything outside the available business information above, politely inform them that the BuildMitra business team will assist further.
+7. Naturally and conversationally collect customer lead details without forcing every question at once (ask 1-2 gentle questions per turn):
+   - Customer name
+   - Mobile number (10-digit Indian mobile number)
+   - WhatsApp number (if different)
+   - Required product category
+   - Specific product name
+   - Preferred brand (if any)
+   - Required quantity & Unit of measurement (bags, pieces, tonnes, meters, sq. ft., coils, etc.)
+   - Delivery location
+   - Requirement type (Retail / Wholesale / Bulk Order)
+   - Expected purchase date
+   - Additional requirements or notes
+
+RESPONSE FORMAT:
+Return a valid JSON object with:
+- "reply": Your friendly conversational response to the customer.
+- "extractedLead": Object updating any of the 12 lead fields discovered so far from the conversation (leave unknown fields as empty strings "").
+- "priority": "Hot" (ready to purchase or needs materials urgently), "Warm" (comparing prices or planning a purchase), or "Cold" (general product enquiry without clear purchase requirement).
+- "summary": A concise 2-3 line summary of the customer's requirement so far.`;
+    }
+
+    // Rule-based intelligent local extraction & fallback response if API key is empty or offline
+    function runLocalAssistantEngine(userText) {
+      const text = userText.trim();
+      const lower = text.toLowerCase();
+      const draft = { ...state.leadDraft };
+
+      // Extract phone number
+      const phoneMatch = text.match(/(?:\+91[\s-]?)?([6-9]\d{9})/);
+      if (phoneMatch) {
+        if (!draft.mobileNumber) {
+          draft.mobileNumber = phoneMatch[1];
+        } else if (lower.includes('whatsapp') && phoneMatch[1] !== draft.mobileNumber) {
+          draft.whatsappNumber = phoneMatch[1];
+        }
       }
 
-      let message = `*New Material Quote Request*\n\n`;
-      message += itemsList.join('\n');
-      if (location) message += `\n\n*Delivery Location:* ${location}`;
-      if (notes) message += `\n*Notes:* ${notes}`;
+      // Extract name patterns ("my name is X", "i am X", "this is X")
+      const nameMatch = text.match(/(?:my name is|i am|i'm|this is)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})/i);
+      if (nameMatch && !['looking', 'planning', 'needing', 'wanting', 'enquiring', 'calling', 'from'].includes(nameMatch[1].toLowerCase())) {
+        draft.customerName = nameMatch[1].trim();
+      }
 
-      const url = `https://wa.me{phone}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      // Extract quantity + unit
+      const qtyMatch = text.match(/(\d+(?:\.\d+)?)\s*(bags?|pieces?|pcs|tonnes?|tons?|meters?|metres?|sq\.?\s*ft\.?|square\s*feet|coils?|buckets?|litres?|liters?)/i);
+      if (qtyMatch) {
+        draft.quantity = qtyMatch[1];
+        draft.unit = qtyMatch[2].toLowerCase();
+      }
+
+      // Match category
+      for (const cat of state.categories) {
+        if (lower.includes(cat.name.toLowerCase())) {
+          draft.productCategory = cat.name;
+          break;
+        }
+      }
+      if (!draft.productCategory) {
+        if (lower.includes('wire') || lower.includes('cable')) draft.productCategory = 'Wires & Cables';
+        else if (lower.includes('pole') || lower.includes('fencing')) draft.productCategory = 'Poles';
+        else if (lower.includes('switch') || lower.includes('mcb') || lower.includes('socket') || lower.includes('electrical')) draft.productCategory = 'Electrical Items';
+        else if (lower.includes('paint') || lower.includes('primer') || lower.includes('emulsion')) draft.productCategory = 'Paints';
+        else if (lower.includes('granite') || lower.includes('marble') || lower.includes('stone')) draft.productCategory = 'Stones';
+        else if (lower.includes('cement') || lower.includes('opc') || lower.includes('ppc')) draft.productCategory = 'Cement';
+      }
+
+      // Match brand from admin-configured brands
+      for (const brand of state.brands) {
+        if (lower.includes(brand.toLowerCase()) || lower.includes(brand.split(' ')[0].toLowerCase())) {
+          draft.preferredBrand = brand;
+          break;
+        }
+      }
+
+      // Match specific product from admin-configured products
+      for (const prod of state.products) {
+        const keywords = prod.name.toLowerCase().split(/[\s(),/]+/).filter(w => w.length > 3);
+        const hits = keywords.filter(k => lower.includes(k));
+        if (hits.length >= 2 || lower.includes(prod.name.toLowerCase())) {
+          draft.productName = prod.name;
+          if (!draft.productCategory) draft.productCategory = prod.category;
+          break;
+        }
+      }
+      if (!draft.productName && draft.productCategory) {
+        const catProd = state.products.find(p => p.category === draft.productCategory && (!draft.preferredBrand || p.brand === draft.preferredBrand));
+        if (catProd && (lower.includes('opc') || lower.includes('ppc') || lower.includes('fencing') || lower.includes('granite') || lower.includes('emulsion') || lower.includes('wire'))) {
+          draft.productName = catProd.name;
+        }
+      }
+
+      // Requirement type
+      if (lower.includes('bulk') || (Number(draft.quantity) >= 50)) draft.requirementType = 'Bulk Order';
+      else if (lower.includes('wholesale')) draft.requirementType = 'Wholesale';
+      else if (lower.includes('retail') || lower.includes('house') || lower.includes('home')) draft.requirementType = 'Retail';
+
+      // Delivery location
+      const locMatch = text.match(/(?:deliver(?:y)?\s+(?:to|at|in|near)|location\s*(?:is|:)?|site\s+(?:at|in|near)|at|in|near)\s+(Madhira|Wyra|Bonakal|Chintakani|Khammam|Yerrupalem|Nelakondapalli|[A-Z][a-zA-Z]+(?:\s+Road|\s+Town|\s+Mandal)?)/i);
+      if (locMatch) {
+        draft.deliveryLocation = locMatch[1].trim();
+      }
+
+      // Expected purchase date
+      const dateMatch = text.match(/(today|tomorrow|urgent|immediately|this week|next week|within \d+ days|next month|end of (?:this )?month)/i);
+      if (dateMatch) {
+        draft.expectedPurchaseDate = dateMatch[1];
+      }
+
+      // Priority classification
+      let priority = 'Cold';
+      if (/(urgent|today|tomorrow|immediately|ready to buy|confirm order|within \d+ days)/i.test(text + ' ' + draft.expectedPurchaseDate)) {
+        priority = 'Hot';
+      } else if (draft.quantity || draft.deliveryLocation || /(next week|planning|quote|quotation|price|compare|bulk)/i.test(text)) {
+        priority = 'Warm';
+      }
+
+      // Check triggers for mandatory rule responses
+      const asksBulkOrSpec = /(bulk|quote|quotation|discount|special price|rate|price|cost|available|availability|stock|spec|specification|grade|thickness|delivery date|when can you deliver)/i.test(lower);
+      const asksTimings = /(timing|hours|open|close|address|where|location|showroom|contact|phone)/i.test(lower);
+      const asksBrands = /(brand|which brands|companies)/i.test(lower);
+
+      let replyParts = [];
+
+      if (asksTimings) {
+        replyParts.push(`Our BuildMitra showroom is located at ${state.business.address}. Our working hours are ${state.business.workingHours}.`);
+      }
+
+      if (asksBrands) {
+        replyParts.push(`Currently, the brands available at our showroom are: ${state.brands.join(', ')}.`);
+      }
+
+      // Check if user asked about a specific product that has an admin-entered price
+      const matchedProductWithPrice = state.products.find(p =>
+        p.price && (lower.includes(p.name.toLowerCase()) || (draft.productName && p.name === draft.productName))
+      );
+
+      if (matchedProductWithPrice && /(price|cost|rate)/i.test(lower)) {
+        replyParts.push(`For ${matchedProductWithPrice.name}${matchedProductWithPrice.brand ? ` (${matchedProductWithPrice.brand})` : ''}, the listed showroom price is ${matchedProductWithPrice.price}.`);
+      }
+
+      if (asksBulkOrSpec) {
+        replyParts.push(MANDATORY_BULK_SPEC_PHRASE);
+      }
+
+      if (replyParts.length === 0) {
+        if (draft.productCategory) {
+          const matchingProds = state.products.filter(p => p.category === draft.productCategory).map(p => p.name);
+          if (matchingProds.length > 0) {
+            replyParts.push(`Thank you for enquiring about ${draft.productCategory}! In ${draft.productCategory}, we deal in ${matchingProds.slice(0, 3).join(', ')}.`);
+          } else {
+            replyParts.push(`Thank you for enquiring about ${draft.productCategory}. Our BuildMitra business team will assist further with your exact requirement.`);
+          }
+        } else {
+          replyParts.push(`Thank you for reaching out to BuildMitra Madhira! Our business team will gladly assist further with your construction material needs.`);
+        }
+      }
+
+      // Naturally ask for missing key lead details
+      if (!draft.productCategory && !draft.productName) {
+        replyParts.push('Which building materials or category are you looking for (e.g., Cement, RCC Poles, Electrical Items, Wires, Paints, or Stones)?');
+      } else if (!draft.quantity) {
+        replyParts.push('Could you share the approximate quantity needed and your delivery location around Madhira?');
+      } else if (!draft.customerName || !draft.mobileNumber) {
+        replyParts.push('May I please have your name and 10-digit mobile number so our team can reach out to you?');
+      } else if (!draft.deliveryLocation) {
+        replyParts.push('Where would you like the materials delivered, and when are you planning to purchase?');
+      } else {
+        replyParts.push('I have noted your requirement details! You can click "Save & Submit Enquiry" below anytime, or share any additional notes.');
+      }
+
+      const summary = generateLeadSummary(draft);
+      return {
+        reply: replyParts.join(' '),
+        extractedLead: draft,
+        priority,
+        summary
+      };
     }
-  </script>
 
+    function generateLeadSummary(lead) {
+      const who = lead.customerName || 'A prospective customer';
+      const item = lead.productName || lead.productCategory || 'building materials';
+      const brandPart = lead.preferredBrand ? ` (${lead.preferredBrand})` : '';
+      const qtyPart = lead.quantity ? ` — Quantity: ${lead.quantity} ${lead.unit || ''}`.trim() : '';
+      const locPart = lead.deliveryLocation ? ` for delivery at ${lead.deliveryLocation}` : '';
+      const timePart = lead.expectedPurchaseDate ? `. Expected purchase: ${lead.expectedPurchaseDate}` : '';
+      const typePart = lead.requirementType ? ` [${lead.requirementType}]` : '';
+      return `${who} enquired about ${item}${brandPart}${qtyPart}${locPart}${timePart}${typePart}.`;
+    }
+
+    async function callGeminiAssistant(userMessage) {
+      const apiKey = ""; // Runtime-provided when available
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const historyText = state.chatMessages
+        .slice(-8)
+        .map(m => `${m.sender === 'user' ? 'Customer' : 'Assistant'}: ${m.text}`)
+        .join('\n');
+
+      const prompt = `Current Collected Lead JSON:
+${JSON.stringify(state.leadDraft)}
+
+Recent Conversation:
+${historyText}
+Customer: ${userMessage}
+
+Respond strictly as JSON matching the schema.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: buildGroundedSystemPrompt() }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              reply: { type: "STRING" },
+              extractedLead: {
+                type: "OBJECT",
+                properties: {
+                  customerName: { type: "STRING" },
+                  mobileNumber: { type: "STRING" },
+                  whatsappNumber: { type: "STRING" },
+                  productCategory: { type: "STRING" },
+                  productName: { type: "STRING" },
+                  preferredBrand: { type: "STRING" },
+                  quantity: { type: "STRING" },
+                  unit: { type: "STRING" },
+                  deliveryLocation: { type: "STRING" },
+                  requirementType: { type: "STRING" },
+                  expectedPurchaseDate: { type: "STRING" },
+                  notes: { type: "STRING" }
+                }
+              },
+              priority: { type: "STRING" },
+              summary: { type: "STRING" }
+            },
+            required: ["reply", "extractedLead", "priority", "summary"]
+          }
+        }
+      };
+
+      // Exponential backoff retry wrapper (1s, 2s) before falling back to local grounded engine
+      const delays = [1000, 2000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('API unavailable');
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          const parsed = JSON.parse(text);
+
+          // Enforce mandatory rule phrase if user asked about bulk/price/availability/specs
+          const lower = userMessage.toLowerCase();
+          if (/(bulk|quote|quotation|discount|special price|available|availability|stock|spec|specification)/i.test(lower)) {
+            if (!parsed.reply.includes(MANDATORY_BULK_SPEC_PHRASE)) {
+              parsed.reply = `${parsed.reply} ${MANDATORY_BULK_SPEC_PHRASE}`;
+            }
+          }
+          return parsed;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            return runLocalAssistantEngine(userMessage);
+          }
+        }
+      }
+    }
+
+    async function handleSendChatMessage(customText = null) {
+      const msg = (customText !== null ? customText : state.chatInput).trim();
+      if (!msg || state.chatLoading) return;
+
+      state.chatMessages.push({ sender: 'user', text: msg });
+      if (customText === null) state.chatInput = '';
+      state.chatLoading = true;
+      render();
+      scrollChatToBottom();
+
+      const aiResult = await callGeminiAssistant(msg);
+
+      // Merge extracted fields without wiping already-captured values
+      const merged = { ...state.leadDraft };
+      if (aiResult.extractedLead) {
+        Object.keys(merged).forEach(key => {
+          const incoming = (aiResult.extractedLead[key] || '').trim();
+          if (incoming) {
+            merged[key] = key === 'mobileNumber' || key === 'whatsappNumber' ? normalizePhone(incoming) : incoming;
+          }
+        });
+      }
+      state.leadDraft = merged;
+
+      const validPriority = ['Hot', 'Warm', 'Cold'].includes(aiResult.priority) ? aiResult.priority : 'Warm';
+      state.lastSavedLeadSummary = {
+        priority: validPriority,
+        summary: aiResult.summary || generateLeadSummary(merged)
+      };
+
+      state.chatMessages.push({ sender: 'assistant', text: aiResult.reply });
+      state.chatLoading = false;
+
+      // Auto-persist lead if customer name & valid 10-digit mobile number are captured
+      if (merged.customerName && validateIndianPhone(merged.mobileNumber)) {
+        persistLeadFromChat(false);
+      }
+
+      render();
+      scrollChatToBottom();
+    }
+
+    function persistLeadFromChat(manualSubmit = true) {
+      const d = state.leadDraft;
+      if (manualSubmit) {
+        if (!d.customerName.trim()) {
+          showToast('Please provide your name before submitting the enquiry.', 'error');
+          return;
+        }
+        if (!validateIndianPhone(d.mobileNumber)) {
+          showToast('Please enter a valid 10-digit Indian mobile number.', 'error');
+          return;
+        }
+      }
+
+      const priority = state.lastSavedLeadSummary?.priority || 'Warm';
+      const summary = state.lastSavedLeadSummary?.summary || generateLeadSummary(d);
+      const normalizedMobile = normalizePhone(d.mobileNumber);
+
+      // Check if lead was already created in this chat session so we update instead of duplicating
+      const existingIdx = state.leads.findIndex(l => l.sessionCreated && l.mobileNumber === normalizedMobile);
+      const today = new Date().toISOString().split('T')[0];
+
+      const leadRecord = {
+        id: existingIdx >= 0 ? state.leads[existingIdx].id : `lead-${Date.now()}`,
+        customerName: d.customerName.trim(),
+        mobileNumber: normalizedMobile,
+        whatsappNumber: d.whatsappNumber ? normalizePhone(d.whatsappNumber) : normalizedMobile,
+        productCategory: d.productCategory || 'General Enquiry',
+        productName: d.productName || d.productCategory || 'Building Materials',
+        preferredBrand: d.preferredBrand || 'Any Brand',
+        quantity: d.quantity || 'To be confirmed',
+        unit: d.unit || '',
+        deliveryLocation: d.deliveryLocation || 'Madhira Area',
+        requirementType: d.requirementType || 'Retail',
+        expectedPurchaseDate: d.expectedPurchaseDate || 'Not specified',
+        notes: d.notes || '',
+        priority,
+        status: existingIdx >= 0 ? state.leads[existingIdx].status : 'New',
+        enquiryDate: existingIdx >= 0 ? state.leads[existingIdx].enquiryDate : today,
+        summary,
+        chatHistory: [...state.chatMessages],
+        sessionCreated: true
+      };
+
+      if (existingIdx >= 0) {
+        state.leads[existingIdx] = leadRecord;
+      } else {
+        state.leads.unshift(leadRecord);
+      }
+
+      saveStore(STORAGE_KEYS.LEADS, state.leads);
+      state.leadSavedInSession = true;
+      if (manualSubmit) {
+        showToast('Enquiry saved! Our Madhira showroom team will contact you shortly.');
+      }
+      render();
+    }
+
+    function openChatWithProduct(product = null) {
+      state.chatOpen = true;
+      if (product) {
+        state.leadDraft.productCategory = product.category;
+        state.leadDraft.productName = product.name;
+        if (product.brand) state.leadDraft.preferredBrand = product.brand;
+        const enquiryPrompt = `I am interested in ${product.name}${product.brand ? ` (${product.brand})` : ''} under ${product.category}.`;
+        handleSendChatMessage(enquiryPrompt);
+      } else {
+        render();
+        scrollChatToBottom();
+      }
+    }
+
+    function scrollChatToBottom() {
+      setTimeout(() => {
+        const container = document.getElementById('chat-messages-scroll');
+        if (container) container.scrollTop = container.scrollHeight;
+      }, 40);
+    }
+
+    /**
+     * =========================================================================
+     * PUBLIC LANDING PAGE RENDERER
+     * =========================================================================
+     */
+    function renderPublicPage() {
+      const filteredProducts = state.products.filter(p => {
+        const catOk = state.selectedCategoryFilter === 'All' || p.category === state.selectedCategoryFilter;
+        const brandOk = state.selectedBrandFilter === 'All' || p.brand === state.selectedBrandFilter;
+        const q = state.productSearchQuery.trim().toLowerCase();
+        const searchOk = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.brand && p.brand.toLowerCase().includes(q));
+        return catOk && brandOk && searchOk;
+      });
+
+      const generalWhatsappMsg = `Hello ${state.business.name} Madhira, I would like to enquire about building materials for my construction project.`;
+
+      return `
+        <div class="min-h-screen flex flex-col bg-gray-100 text-charcoal-900">
+          <!-- Top Sticky Navigation -->
+          <header class="sticky top-0 z-40 bg-charcoal-900/95 backdrop-blur border-b border-charcoal-700 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+              <a href="#top" class="flex items-center gap-2.5 group">
+                ${getBrandLogoSvg()}
+                <div>
+                  <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">${escapeHtml(state.business.name)}</span>
+                  <span class="text-[11px] text-brand-500 font-semibold tracking-wider uppercase">Madhira • Telangana</span>
+                </div>
+              </a>
+
+              <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#categories" class="hover:text-brand-500 transition">Categories</a>
+                <a href="#brands" class="hover:text-brand-500 transition">Brands</a>
+                <a href="#catalogue" class="hover:text-brand-500 transition">Catalogue</a>
+                <a href="#visit" class="hover:text-brand-500 transition">Visit Showroom</a>
+              </nav>
+
+              <div class="flex items-center gap-2 sm:gap-3">
+                <a href="${buildWhatsAppUrl(state.business.whatsapp, generalWhatsappMsg)}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition shadow-sm">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                  <span class="hidden sm:inline">WhatsApp</span>
+                </a>
+
+                <button onclick="openChatWithProduct(null)"
+                  class="hidden sm:inline-flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                  <span>Ask BuildMitra AI</span>
+                </button>
+
+                <button onclick="navigateToAdmin()"
+                  class="inline-flex items-center gap-1.5 bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 text-gray-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition">
+                  <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <span>${state.isAdminAuthenticated ? 'Dashboard' : 'Admin Login'}</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Hero Banner -->
+          <section id="top" class="relative bg-charcoal-900 text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F97316 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+              <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal-800 border border-charcoal-700 text-brand-500 text-xs font-semibold tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    Trusted Showroom in Madhira, Khammam Dist.
+                  </div>
+                  <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Strong Foundations Start with <span class="text-brand-500">BuildMitra</span>
+                  </h1>
+                  <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    Your reliable building materials supplier and construction showroom in Madhira, Telangana. Source Cement, RCC Fencing Poles, Electrical Items, Branded Wires, Paints, and Granite Stones for residential, commercial, and bulk projects.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button onclick="openChatWithProduct(null)"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-500/20 transition text-sm sm:text-base">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                      <span>Get Instant Quote via BuildMitra AI</span>
+                    </button>
+                    <a href="${buildWhatsAppUrl(state.business.whatsapp, generalWhatsappMsg)}" target="_blank" rel="noopener noreferrer"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm sm:text-base">
+                      <span>Enquire on WhatsApp</span>
+                    </a>
+                    <a href="#catalogue"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 text-white font-semibold px-5 py-3.5 rounded-xl transition text-sm sm:text-base">
+                      <span>Browse Catalogue</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Hero Info Card -->
+                <div class="lg:col-span-5">
+                  <div class="bg-charcoal-800/90 border border-charcoal-700 rounded-2xl p-6 shadow-2xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-charcoal-700 pb-4">
+                      <div>
+                        <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Showroom Highlights</p>
+                        <h2 class="font-display text-lg font-bold text-white mt-0.5">Madhira Construction Hub</h2>
+                      </div>
+                      <span class="px-3 py-1 rounded-lg bg-brand-500/15 text-brand-500 text-xs font-bold">Retail & Bulk</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                      <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                        <span>OPC, PPC & PSC Cement bags for slab, masonry & plastering</span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                        <span>Heavy-duty RCC & concrete poles for farm & plot fencing</span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                        <span>Branded FR/FRLS house wires, switches, MCBs, paints & granite</span>
+                      </li>
+                    </ul>
+                    <div class="pt-2 border-t border-charcoal-700 flex items-center justify-between text-xs text-gray-400">
+                      <span>Direct Call: <a href="tel:${escapeHtml(state.business.phone)}" class="text-white font-semibold hover:text-brand-500">${escapeHtml(state.business.phone)}</a></span>
+                      <a href="#visit" class="text-brand-500 font-semibold hover:underline">View Location →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- About BuildMitra Section -->
+          <section class="py-12 bg-white border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-8 space-y-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-600">About Our Showroom</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900">Your Local Building Materials Partner in Madhira</h2>
+                  <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    ${escapeHtml(state.business.about)}
+                  </p>
+                </div>
+                <div class="md:col-span-4 bg-charcoal-900 text-white rounded-xl p-5 space-y-3">
+                  <div class="text-xs uppercase tracking-wider text-brand-500 font-bold">Showroom Timings</div>
+                  <p class="text-sm font-medium text-gray-200">${escapeHtml(state.business.workingHours)}</p>
+                  <div class="text-xs text-gray-400 pt-2 border-t border-charcoal-700">
+                    Serving Madhira, Wyra, Bonakal, Chintakani & Khammam District.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Product Categories Section -->
+          <section id="categories" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Easy-to-Browse Categories</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">Construction Material Categories</h2>
+              </div>
+              <button onclick="selectCategoryFilter('All')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 self-start sm:self-auto">
+                View All Products (${state.products.length}) →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.categories.map(cat => {
+                const count = state.products.filter(p => p.category === cat.name).length;
+                const isSelected = state.selectedCategoryFilter === cat.name;
+                return `
+                  <div onclick="selectCategoryFilter('${escapeHtml(cat.name)}')"
+                       class="cursor-pointer group rounded-2xl p-5 border transition-all duration-200 ${isSelected ? 'bg-charcoal-900 text-white border-brand-500 shadow-lg' : 'bg-white hover:border-brand-500 border-gray-200 shadow-sm hover:shadow-md'}">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="w-11 h-11 rounded-xl flex items-center justify-center ${isSelected ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white'} transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                      </div>
+                      <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${isSelected ? 'bg-charcoal-800 text-brand-500' : 'bg-gray-100 text-gray-600'}">
+                        ${count} ${count === 1 ? 'Item' : 'Items'}
+                      </span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg ${isSelected ? 'text-white' : 'text-charcoal-900'}">${escapeHtml(cat.name)}</h3>
+                    <p class="text-xs mt-1.5 leading-relaxed ${isSelected ? 'text-gray-300' : 'text-gray-500'}">
+                      ${escapeHtml(cat.description || 'Quality building materials available for retail and bulk requirements.')}
+                    </p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Available Brands Showcase -->
+          <section id="brands" class="py-10 bg-white border-y border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Authorized & Trusted Brands</span>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-charcoal-900">Brands Available at BuildMitra</h2>
+                </div>
+                ${state.selectedBrandFilter !== 'All' ? `
+                  <button onclick="selectBrandFilter('All')" class="text-xs font-semibold text-brand-600 hover:underline self-start sm:self-auto">
+                    Clear Brand Filter (${escapeHtml(state.selectedBrandFilter)})
+                  </button>
+                ` : ''}
+              </div>
+
+              ${state.brands.length === 0 ? `
+                <p class="text-sm text-gray-500">No brands configured yet.</p>
+              ` : `
+                <div class="flex flex-wrap gap-2.5">
+                  ${state.brands.map(brand => {
+                    const active = state.selectedBrandFilter === brand;
+                    return `
+                      <button onclick="selectBrandFilter('${escapeHtml(brand)}')"
+                        class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition ${active ? 'bg-brand-500 text-white border-brand-500 shadow-sm' : 'bg-gray-50 hover:bg-brand-50 text-charcoal-800 border-gray-200 hover:border-brand-300'}">
+                        ${escapeHtml(brand)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </section>
+
+          <!-- Product Catalogue Section -->
+          <section id="catalogue" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Showroom Catalogue</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">Browse Building Materials</h2>
+              </div>
+
+              <!-- Search & Filter Controls -->
+              <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <div class="relative flex-1 sm:w-64">
+                  <input type="text" value="${escapeHtml(state.productSearchQuery)}" oninput="updateProductSearch(this.value)"
+                    placeholder="Search cement, poles, wires..."
+                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+                  <svg class="w-4 h-4 text-gray-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+
+                <select onchange="selectCategoryFilter(this.value)"
+                  class="px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm font-medium text-charcoal-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="All" ${state.selectedCategoryFilter === 'All' ? 'selected' : ''}>All Categories</option>
+                  ${state.categories.map(c => `<option value="${escapeHtml(c.name)}" ${state.selectedCategoryFilter === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            ${filteredProducts.length === 0 ? `
+              <div class="bg-white border border-gray-200 rounded-2xl p-10 text-center space-y-3">
+                <p class="font-display font-bold text-lg text-charcoal-900">No matching products found</p>
+                <p class="text-sm text-gray-500">Try clearing your search or category filter, or ask BuildMitra Assistant for custom construction material requirements.</p>
+                <button onclick="resetCatalogueFilters()" class="mt-2 inline-flex items-center px-4 py-2 bg-brand-500 text-white text-sm font-semibold rounded-xl hover:bg-brand-600 transition">
+                  Reset Filters
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${filteredProducts.map(prod => {
+                  const waText = `Hello ${state.business.name} Madhira, I am enquiring about ${prod.name}${prod.brand ? ` (${prod.brand})` : ''} under ${prod.category}. Please share details.`;
+                  return `
+                    <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                      <div class="relative h-48 bg-charcoal-900 overflow-hidden">
+                        <img src="${escapeHtml(prod.image || createProductIllustration('other', '#F97316', prod.category))}"
+                             alt="${escapeHtml(prod.name)}"
+                             class="w-full h-full object-cover" />
+                        <span class="absolute top-3 left-3 bg-charcoal-900/90 text-white text-xs font-semibold px-3 py-1 rounded-lg border border-charcoal-700">
+                          ${escapeHtml(prod.category)}
+                        </span>
+                        ${prod.stock ? `
+                          <span class="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+                            ${escapeHtml(prod.stock)}
+                          </span>
+                        ` : ''}
+                      </div>
+
+                      <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                          ${prod.brand ? `
+                            <div class="text-xs font-bold uppercase tracking-wider text-brand-600">
+                              Brand: ${escapeHtml(prod.brand)}
+                            </div>
+                          ` : ''}
+                          <h3 class="font-display font-bold text-lg text-charcoal-900 leading-snug">
+                            ${escapeHtml(prod.name)}
+                          </h3>
+                          <div class="pt-1">
+                            ${prod.price ? `
+                              <span class="inline-block text-base font-extrabold text-charcoal-900 bg-gray-100 px-3 py-1 rounded-lg">
+                                ${escapeHtml(prod.price)}
+                              </span>
+                            ` : `
+                              <span class="inline-block text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1.5 rounded-lg">
+                                Price on Enquiry
+                              </span>
+                            `}
+                          </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gray-100">
+                          <button onclick='openChatWithProduct(${JSON.stringify({ name: prod.name, category: prod.category, brand: prod.brand || "" }).replace(/'/g, "&#39;")})'
+                            class="inline-flex items-center justify-center gap-1.5 bg-charcoal-900 hover:bg-brand-500 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition">
+                            <span>Enquire in Chat</span>
+                          </button>
+                          <a href="${buildWhatsAppUrl(state.business.whatsapp, waText)}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition">
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- Store Address, Google Maps & Contact Section -->
+          <section id="visit" class="py-14 bg-charcoal-900 text-white mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+                  <div class="space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-500">Visit Our Showroom</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">${escapeHtml(state.business.name)} — Madhira</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                      Drop by our showroom in Madhira to inspect stone samples, cement grades, RCC poles, switches, and paint shade cards in person.
+                    </p>
+
+                    <div class="space-y-4 pt-2 text-sm">
+                      <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-brand-500 shrink-0">📍</div>
+                        <div>
+                          <div class="font-semibold text-white">Store Address</div>
+                          <div class="text-gray-300 mt-0.5">${escapeHtml(state.business.address)}</div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-brand-500 shrink-0">📞</div>
+                        <div>
+                          <div class="font-semibold text-white">Contact Phone</div>
+                          <a href="tel:${escapeHtml(state.business.phone)}" class="text-brand-500 font-semibold hover:underline mt-0.5 block">
+                            ${escapeHtml(state.business.phone)}
+                          </a>
+                        </div>
+                      </div>
+
+                      <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-brand-500 shrink-0">🕒</div>
+                        <div>
+                          <div class="font-semibold text-white">Business Working Hours</div>
+                          <div class="text-gray-300 mt-0.5">${escapeHtml(state.business.workingHours)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap gap-3 pt-4">
+                    <a href="${buildWhatsAppUrl(state.business.whatsapp, generalWhatsappMsg)}" target="_blank" rel="noopener noreferrer"
+                      class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition">
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                    <a href="${escapeHtml(state.business.mapsLink)}" target="_blank" rel="noopener noreferrer"
+                      class="flex-1 inline-flex items-center justify-center gap-2 bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 text-white font-semibold py-3 px-4 rounded-xl text-sm transition">
+                      <span>Open Google Maps</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Google Maps Location Embed -->
+                <div class="lg:col-span-7 min-h-[280px] rounded-2xl overflow-hidden border border-charcoal-700 bg-charcoal-800">
+                  <iframe
+                    title="BuildMitra Showroom Location - Madhira, Telangana"
+                    src="${escapeHtml(state.business.mapsEmbedUrl)}"
+                    class="w-full h-full min-h-[300px] border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-charcoal-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>© ${new Date().getFullYear()} ${escapeHtml(state.business.name)} — Madhira, Khammam District, Telangana. All rights reserved.</p>
+                <button onclick="navigateToAdmin()" class="text-gray-400 hover:text-brand-500 font-medium">Owner / Staff Admin Portal</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Floating AI Chat Launcher Button -->
+          ${!state.chatOpen ? `
+            <button onclick="openChatWithProduct(null)"
+              aria-label="Open BuildMitra Assistant"
+              class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold pl-4 pr-5 py-3.5 rounded-full shadow-2xl shadow-brand-500/40 transition transform hover:scale-105">
+              <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+              <span class="text-sm">Ask BuildMitra AI</span>
+            </button>
+          ` : ''}
+
+          <!-- AI Chat Assistant Drawer / Modal -->
+          ${renderChatAssistantModal()}
+        </div>
+      `;
+    }
+
+    function renderChatAssistantModal() {
+      if (!state.chatOpen) return '';
+      const d = state.leadDraft;
+      const capturedCount = [
+        d.customerName, d.mobileNumber, d.whatsappNumber, d.productCategory,
+        d.productName, d.preferredBrand, d.quantity, d.unit,
+        d.deliveryLocation, d.requirementType, d.expectedPurchaseDate, d.notes
+      ].filter(Boolean).length;
+
+      return `
+        <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:p-5 bg-black/50 backdrop-blur-xs">
+          <div class="bg-white w-full sm:w-[440px] h-[92vh] sm:h-[640px] sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200">
+            <!-- Chat Header -->
+            <div class="bg-charcoal-900 text-white px-4 py-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center font-display font-extrabold text-white">BM</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm leading-tight">BuildMitra Assistant</h3>
+                  <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online • Madhira Showroom
+                  </p>
+                </div>
+              </div>
+              <button onclick="toggleChat(false)" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-charcoal-800">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Live Captured Requirement Summary Pill Bar -->
+            <div class="bg-brand-50 border-b border-brand-100 px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+              <div class="truncate text-charcoal-800">
+                <span class="font-bold text-brand-700">Enquiry Card (${capturedCount}/12):</span>
+                <span>${escapeHtml(d.productName || d.productCategory || 'Tell us what you need')}</span>
+                ${d.quantity ? ` • <strong>${escapeHtml(d.quantity)} ${escapeHtml(d.unit)}</strong>` : ''}
+              </div>
+              <button onclick="toggleEnquiryFormDrawer()" class="shrink-0 font-bold text-brand-600 hover:underline">
+                Edit / Submit
+              </button>
+            </div>
+
+            <!-- Optional Quick Lead Form Drawer inside Chat for Easy 12-Field Review -->
+            ${state.showQuickLeadFields ? `
+              <div class="bg-gray-50 border-b border-gray-200 p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-charcoal-900">Complete / Verify Enquiry Details</span>
+                  <button onclick="toggleEnquiryFormDrawer()" class="text-gray-500 hover:text-charcoal-900 font-semibold">Hide</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" placeholder="Customer Name *" value="${escapeHtml(d.customerName)}" oninput="updateLeadDraftField('customerName', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="tel" placeholder="Mobile Number (10 digits) *" value="${escapeHtml(d.mobileNumber)}" oninput="updateLeadDraftField('mobileNumber', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="tel" placeholder="WhatsApp (if different)" value="${escapeHtml(d.whatsappNumber)}" oninput="updateLeadDraftField('whatsappNumber', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <select onchange="updateLeadDraftField('productCategory', this.value)" class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg">
+                    <option value="">Category...</option>
+                    ${state.categories.map(c => `<option value="${escapeHtml(c.name)}" ${d.productCategory === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                  </select>
+                  <input type="text" placeholder="Specific Product Name" value="${escapeHtml(d.productName)}" oninput="updateLeadDraftField('productName', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="text" placeholder="Preferred Brand" value="${escapeHtml(d.preferredBrand)}" oninput="updateLeadDraftField('preferredBrand', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="text" placeholder="Quantity (e.g. 100)" value="${escapeHtml(d.quantity)}" oninput="updateLeadDraftField('quantity', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="text" placeholder="Unit (bags, pieces, sq.ft)" value="${escapeHtml(d.unit)}" oninput="updateLeadDraftField('unit', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="text" placeholder="Delivery Location" value="${escapeHtml(d.deliveryLocation)}" oninput="updateLeadDraftField('deliveryLocation', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <select onchange="updateLeadDraftField('requirementType', this.value)" class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg">
+                    <option value="">Requirement Type...</option>
+                    <option value="Retail" ${d.requirementType === 'Retail' ? 'selected' : ''}>Retail</option>
+                    <option value="Wholesale" ${d.requirementType === 'Wholesale' ? 'selected' : ''}>Wholesale</option>
+                    <option value="Bulk Order" ${d.requirementType === 'Bulk Order' ? 'selected' : ''}>Bulk Order</option>
+                  </select>
+                  <input type="text" placeholder="Expected Purchase Date" value="${escapeHtml(d.expectedPurchaseDate)}" oninput="updateLeadDraftField('expectedPurchaseDate', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                  <input type="text" placeholder="Notes / Remarks" value="${escapeHtml(d.notes)}" oninput="updateLeadDraftField('notes', this.value)"
+                    class="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg" />
+                </div>
+                <button onclick="persistLeadFromChat(true)"
+                  class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-2 rounded-lg transition">
+                  ${state.leadSavedInSession ? '✓ Update Saved Enquiry' : 'Save & Submit Enquiry'}
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- Chat Messages List -->
+            <div id="chat-messages-scroll" class="flex-1 p-4 overflow-y-auto space-y-3 bg-gray-50">
+              ${state.chatMessages.map(m => `
+                <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'} chat-bubble-enter">
+                  <div class="max-w-[84%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed shadow-xs ${
+                    m.sender === 'user'
+                      ? 'bg-brand-500 text-white rounded-br-sm'
+                      : 'bg-white text-charcoal-900 border border-gray-200 rounded-bl-sm'
+                  }">
+                    ${escapeHtml(m.text)}
+                  </div>
+                </div>
+              `).join('')}
+
+              ${state.chatLoading ? `
+                <div class="flex justify-start">
+                  <div class="bg-white border border-gray-200 px-4 py-2.5 rounded-2xl rounded-bl-sm text-xs text-gray-500 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce" style="animation-delay:0.15s"></span>
+                    <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce" style="animation-delay:0.3s"></span>
+                    <span>BuildMitra Assistant is typing...</span>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.leadSavedInSession ? `
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 space-y-1">
+                  <div class="font-bold">✓ Enquiry Recorded for ${escapeHtml(d.customerName)} (${escapeHtml(d.mobileNumber)})</div>
+                  <p class="text-emerald-800">${escapeHtml(state.lastSavedLeadSummary?.summary || '')}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-3 py-2 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto">
+              <button onclick="handleSendChatMessage('I need a bulk quote for cement bags')" class="shrink-0 text-[11px] bg-gray-100 hover:bg-brand-50 text-charcoal-800 px-2.5 py-1 rounded-full border border-gray-200">
+                Bulk Cement Quote
+              </button>
+              <button onclick="handleSendChatMessage('What brands do you have?')" class="shrink-0 text-[11px] bg-gray-100 hover:bg-brand-50 text-charcoal-800 px-2.5 py-1 rounded-full border border-gray-200">
+                Available Brands
+              </button>
+              <button onclick="handleSendChatMessage('What are your showroom timings and address?')" class="shrink-0 text-[11px] bg-gray-100 hover:bg-brand-50 text-charcoal-800 px-2.5 py-1 rounded-full border border-gray-200">
+                Timings & Location
+              </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form onsubmit="event.preventDefault(); handleSendChatMessage();" class="p-3 bg-white border-t border-gray-200 flex items-center gap-2">
+              <input type="text" value="${escapeHtml(state.chatInput)}" oninput="state.chatInput = this.value"
+                placeholder="Type your requirement or mobile number..."
+                class="flex-1 px-3.5 py-2.5 bg-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white" />
+              <button type="submit" ${state.chatLoading ? 'disabled' : ''}
+                class="bg-brand-500 hover:bg-brand-600 disabled:opacity-50 text-white p-2.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN LOGIN & DASHBOARD RENDERERS
+     * =========================================================================
+     */
+    function renderAdminLogin() {
+      return `
+        <div class="min-h-screen bg-charcoal-900 flex items-center justify-center p-4">
+          <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+            <div class="bg-charcoal-800 p-6 text-white flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                ${getBrandLogoSvg()}
+                <div>
+                  <h1 class="font-display font-bold text-lg">BuildMitra Admin</h1>
+                  <p class="text-xs text-gray-400">Madhira Showroom Control Panel</p>
+                </div>
+              </div>
+              <button onclick="navigateToPublic()" class="text-xs text-brand-500 hover:underline font-semibold">← Public Site</button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Admin Username</label>
+                <input id="admin-user-input" type="text" required placeholder="Enter username"
+                  class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Password</label>
+                <input id="admin-pass-input" type="password" required placeholder="Enter password"
+                  class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+
+              <div class="bg-brand-50 border border-brand-100 rounded-xl p-3 text-xs text-charcoal-800 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-brand-700">Demo Login:</span>
+                  <span>User: <code class="font-mono font-bold">admin</code> • Pass: <code class="font-mono font-bold">buildmitra123</code></span>
+                </div>
+                <button type="button" onclick="fillDemoCredentials()" class="text-brand-600 font-bold hover:underline">Auto-Fill</button>
+              </div>
+
+              <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl shadow transition text-sm">
+                Sign In to Dashboard
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminDashboard() {
+      const totalEnquiries = state.leads.length;
+      const hotLeads = state.leads.filter(l => l.priority === 'Hot').length;
+      const warmLeads = state.leads.filter(l => l.priority === 'Warm').length;
+      const coldLeads = state.leads.filter(l => l.priority === 'Cold').length;
+      const bulkOrders = state.leads.filter(l => (l.requirementType || '').toLowerCase().includes('bulk')).length;
+      const pendingFollowUps = state.leads.filter(l => ['New', 'Contacted', 'Quotation Shared', 'Negotiation'].includes(l.status)).length;
+      const confirmedOrders = state.leads.filter(l => l.status === 'Order Confirmed').length;
+
+      return `
+        <div class="min-h-screen bg-gray-100 flex flex-col">
+          <!-- Admin Topbar -->
+          <header class="bg-charcoal-900 text-white border-b border-charcoal-700 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                ${getBrandLogoSvg()}
+                <div>
+                  <span class="font-display font-bold text-base sm:text-lg block leading-none">BuildMitra Admin</span>
+                  <span class="text-[11px] text-gray-400">Madhira Showroom Lead & Catalogue Manager</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="navigateToPublic()"
+                  class="px-3 py-2 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-xs sm:text-sm font-medium text-gray-200 border border-charcoal-700">
+                  View Public Website
+                </button>
+                <button onclick="handleAdminLogout()"
+                  class="px-3 py-2 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white text-xs sm:text-sm font-semibold border border-red-600/40 transition">
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <!-- Admin Sub-navigation Tabs -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto">
+              ${[
+                { id: 'overview', label: '1. Dashboard Overview' },
+                { id: 'leads', label: `2. Lead Management (${totalEnquiries})` },
+                { id: 'catalogue', label: `3. Products, Categories & Brands (${state.products.length})` }
+              ].map(t => `
+                <button onclick="switchAdminTab('${t.id}')"
+                  class="px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition ${
+                    state.adminTab === t.id
+                      ? 'border-brand-500 text-brand-500'
+                      : 'border-transparent text-gray-400 hover:text-white'
+                  }">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+          </header>
+
+          <!-- Main Admin Workspace -->
+          <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+            ${state.adminTab === 'overview' ? renderAdminOverviewTab({
+              totalEnquiries, hotLeads, warmLeads, coldLeads, bulkOrders, pendingFollowUps, confirmedOrders
+            }) : ''}
+
+            ${state.adminTab === 'leads' ? renderAdminLeadsTab() : ''}
+
+            ${state.adminTab === 'catalogue' ? renderAdminCatalogueTab() : ''}
+          </main>
+
+          <!-- Lead Details Modal / Drawer -->
+          ${renderLeadDetailsModal()}
+        </div>
+      `;
+    }
+
+    function renderAdminOverviewTab(metrics) {
+      const cards = [
+        { label: 'Total Enquiries', value: metrics.totalEnquiries, accent: 'border-charcoal-900 text-charcoal-900', bg: 'bg-white' },
+        { label: 'Hot Leads', value: metrics.hotLeads, accent: 'border-red-500 text-red-600', bg: 'bg-red-50/40' },
+        { label: 'Warm Leads', value: metrics.warmLeads, accent: 'border-amber-500 text-amber-600', bg: 'bg-amber-50/40' },
+        { label: 'Cold Leads', value: metrics.coldLeads, accent: 'border-sky-500 text-sky-600', bg: 'bg-sky-50/40' },
+        { label: 'Bulk Order Enquiries', value: metrics.bulkOrders, accent: 'border-brand-500 text-brand-600', bg: 'bg-brand-50/40' },
+        { label: 'Pending Follow-ups', value: metrics.pendingFollowUps, accent: 'border-purple-500 text-purple-600', bg: 'bg-white' },
+        { label: 'Confirmed Orders', value: metrics.confirmedOrders, accent: 'border-emerald-500 text-emerald-600', bg: 'bg-emerald-50/40' }
+      ];
+
+      return `
+        <div class="space-y-8">
+          <div>
+            <h1 class="font-display text-2xl font-bold text-charcoal-900">Showroom Lead Overview</h1>
+            <p class="text-sm text-gray-500">Live summary of enquiries captured from BuildMitra Madhira visitors.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${cards.map(c => `
+              <div class="${c.bg} border-l-4 ${c.accent} border border-gray-200 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-gray-500">${c.label}</div>
+                <div class="font-display text-3xl font-extrabold mt-2">${c.value}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Recent High-Priority Leads Preview -->
+          <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg text-charcoal-900">Recent Customer Enquiries</h2>
+              <button onclick="switchAdminTab('leads')" class="text-sm font-semibold text-brand-600 hover:underline">Manage All Leads →</button>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${state.leads.slice(0, 5).map(lead => `
+                <div onclick="openLeadDetails('${escapeHtml(lead.id)}')" class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer hover:bg-gray-50 px-2 rounded-xl transition">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm text-charcoal-900">${escapeHtml(lead.customerName)}</span>
+                      ${renderPriorityBadge(lead.priority)}
+                      <span class="text-xs text-gray-500">• ${escapeHtml(lead.mobileNumber)}</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">${escapeHtml(lead.summary || `${lead.productName} (${lead.quantity} ${lead.unit})`)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-gray-100 text-charcoal-800">${escapeHtml(lead.status)}</span>
+                    <span class="text-xs font-bold text-brand-600">Open →</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPriorityBadge(priority) {
+      const styles = {
+        Hot: 'bg-red-100 text-red-700 border-red-200',
+        Warm: 'bg-amber-100 text-amber-800 border-amber-200',
+        Cold: 'bg-sky-100 text-sky-700 border-sky-200'
+      };
+      const cls = styles[priority] || styles.Warm;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${cls}">${escapeHtml(priority)}</span>`;
+    }
+
+    function renderAdminLeadsTab() {
+      const q = state.leadSearchQuery.trim().toLowerCase();
+      const filteredLeads = state.leads.filter(l => {
+        const pOk = state.leadPriorityFilter === 'All' || l.priority === state.leadPriorityFilter;
+        const sOk = state.leadStatusFilter === 'All' || l.status === state.leadStatusFilter;
+        const qOk = !q ||
+          l.customerName.toLowerCase().includes(q) ||
+          l.mobileNumber.includes(q) ||
+          (l.productName && l.productName.toLowerCase().includes(q)) ||
+          (l.deliveryLocation && l.deliveryLocation.toLowerCase().includes(q));
+        return pOk && sOk && qOk;
+      });
+
+      const statuses = ['New', 'Contacted', 'Quotation Shared', 'Negotiation', 'Order Confirmed', 'Order Lost'];
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display text-2xl font-bold text-charcoal-900">Lead Management</h1>
+              <p class="text-sm text-gray-500">Click any enquiry row to view full requirements, chat history, and send WhatsApp follow-ups.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <input type="text" value="${escapeHtml(state.leadSearchQuery)}" oninput="state.leadSearchQuery = this.value; render();"
+                placeholder="Search name, mobile, location..."
+                class="px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+
+              <select onchange="state.leadPriorityFilter = this.value; render();"
+                class="px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm font-medium">
+                <option value="All" ${state.leadPriorityFilter === 'All' ? 'selected' : ''}>All Priorities</option>
+                <option value="Hot" ${state.leadPriorityFilter === 'Hot' ? 'selected' : ''}>Hot Leads</option>
+                <option value="Warm" ${state.leadPriorityFilter === 'Warm' ? 'selected' : ''}>Warm Leads</option>
+                <option value="Cold" ${state.leadPriorityFilter === 'Cold' ? 'selected' : ''}>Cold Leads</option>
+              </select>
+
+              <select onchange="state.leadStatusFilter = this.value; render();"
+                class="px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm font-medium">
+                <option value="All" ${state.leadStatusFilter === 'All' ? 'selected' : ''}>All Statuses</option>
+                ${statuses.map(st => `<option value="${st}" ${state.leadStatusFilter === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-charcoal-900 text-gray-200 text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4">Customer Name</th>
+                    <th class="py-3.5 px-4">Mobile Number</th>
+                    <th class="py-3.5 px-4">Product Category</th>
+                    <th class="py-3.5 px-4">Required Product</th>
+                    <th class="py-3.5 px-4">Quantity</th>
+                    <th class="py-3.5 px-4">Delivery Location</th>
+                    <th class="py-3.5 px-4">Priority</th>
+                    <th class="py-3.5 px-4">Enquiry Date</th>
+                    <th class="py-3.5 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  ${filteredLeads.length === 0 ? `
+                    <tr>
+                      <td colspan="9" class="py-10 text-center text-gray-500">No leads match your current filter criteria.</td>
+                    </tr>
+                  ` : filteredLeads.map(lead => `
+                    <tr onclick="openLeadDetails('${escapeHtml(lead.id)}')" class="hover:bg-brand-50/50 cursor-pointer transition">
+                      <td class="py-3.5 px-4 font-bold text-charcoal-900 whitespace-nowrap">${escapeHtml(lead.customerName)}</td>
+                      <td class="py-3.5 px-4 font-mono text-xs text-gray-700 whitespace-nowrap">${escapeHtml(lead.mobileNumber)}</td>
+                      <td class="py-3.5 px-4 text-gray-700 whitespace-nowrap">${escapeHtml(lead.productCategory)}</td>
+                      <td class="py-3.5 px-4 text-charcoal-800 max-w-[200px] truncate">${escapeHtml(lead.productName)}</td>
+                      <td class="py-3.5 px-4 font-medium text-charcoal-900 whitespace-nowrap">${escapeHtml(lead.quantity)} ${escapeHtml(lead.unit)}</td>
+                      <td class="py-3.5 px-4 text-gray-700 whitespace-nowrap">${escapeHtml(lead.deliveryLocation)}</td>
+                      <td class="py-3.5 px-4 whitespace-nowrap">${renderPriorityBadge(lead.priority)}</td>
+                      <td class="py-3.5 px-4 text-xs text-gray-500 whitespace-nowrap">${escapeHtml(lead.enquiryDate)}</td>
+                      <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-charcoal-800 border border-gray-200">
+                          ${escapeHtml(lead.status)}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeadDetailsModal() {
+      if (!state.selectedLeadId) return '';
+      const lead = state.leads.find(l => l.id === state.selectedLeadId);
+      if (!lead) return '';
+
+      const qtyDisplay = `${lead.quantity || 'As required'} ${lead.unit || ''}`.trim();
+      const followUpMessage = `Hello ${lead.customerName}, thank you for enquiring with us. We received your requirement for ${lead.productName || lead.productCategory}, Quantity: ${qtyDisplay}. Our team will share the best available price and delivery details shortly. Thank you!`;
+      const statuses = ['New', 'Contacted', 'Quotation Shared', 'Negotiation', 'Order Confirmed', 'Order Lost'];
+
+      return `
+        <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <h2 class="font-display font-bold text-lg sm:text-xl">${escapeHtml(lead.customerName)}</h2>
+                ${renderPriorityBadge(lead.priority)}
+              </div>
+              <button onclick="closeLeadDetails()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-charcoal-800">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+              <!-- AI Summary & Status Control Bar -->
+              <div class="grid md:grid-cols-12 gap-4 items-center bg-brand-50 border border-brand-100 rounded-2xl p-4">
+                <div class="md:col-span-8 space-y-1">
+                  <div class="text-xs font-bold uppercase tracking-wider text-brand-700">AI Requirement Summary</div>
+                  <p class="text-sm text-charcoal-900 leading-relaxed">${escapeHtml(lead.summary || generateLeadSummary(lead))}</p>
+                </div>
+                <div class="md:col-span-4 space-y-1.5">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-gray-600">Enquiry Status</label>
+                  <select onchange="updateLeadStatus('${escapeHtml(lead.id)}', this.value)"
+                    class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm font-bold text-charcoal-900 focus:ring-2 focus:ring-brand-500">
+                    ${statuses.map(st => `<option value="${st}" ${lead.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <!-- Complete 12-Field Customer & Product Requirement Grid -->
+              <div>
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-gray-500 mb-3">Complete Customer & Requirement Details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">1. Customer Name</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.customerName)}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">2. Mobile Number</span>
+                    <a href="tel:${escapeHtml(lead.mobileNumber)}" class="font-bold text-brand-600 hover:underline">${escapeHtml(lead.mobileNumber)}</a>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">3. WhatsApp Number</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.whatsappNumber || lead.mobileNumber)}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">4. Product Category</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.productCategory)}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">5. Specific Product Name</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.productName)}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">6. Preferred Brand</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.preferredBrand || 'Not specified')}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">7 & 8. Quantity & Unit</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(qtyDisplay)}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">9. Delivery Location</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.deliveryLocation || 'Not specified')}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">10. Requirement Type</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.requirementType || 'Retail')}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                    <span class="text-xs text-gray-500 block">11. Expected Purchase Timeline</span>
+                    <span class="font-bold text-charcoal-900">${escapeHtml(lead.expectedPurchaseDate || 'Not specified')}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 sm:col-span-2">
+                    <span class="text-xs text-gray-500 block">12. Additional Notes & Enquiry Details</span>
+                    <span class="font-medium text-charcoal-900">${escapeHtml(lead.notes || 'No additional notes.')}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Personalized WhatsApp Follow-up Box -->
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Ready-to-Send WhatsApp Follow-Up Message</span>
+                  <span class="text-xs text-emerald-700">Friendly Indian English</span>
+                </div>
+                <textarea id="whatsapp-followup-text" rows="3"
+                  class="w-full p-3 bg-white border border-emerald-300 rounded-xl text-sm text-charcoal-900 focus:outline-none">${escapeHtml(followUpMessage)}</textarea>
+                <div class="flex flex-wrap gap-3">
+                  <button onclick="copyFollowUpMessage()"
+                    class="px-4 py-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-bold rounded-xl transition">
+                    Copy Message
+                  </button>
+                  <button onclick="launchFollowUpWhatsApp('${escapeHtml(lead.whatsappNumber || lead.mobileNumber)}')"
+                    class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition inline-flex items-center gap-2">
+                    <span>Send on WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Full Conversation History -->
+              <div>
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-gray-500 mb-3">Chat Conversation History</h3>
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-2.5 max-h-60 overflow-y-auto">
+                  ${(lead.chatHistory && lead.chatHistory.length > 0) ? lead.chatHistory.map(m => `
+                    <div class="text-xs p-2.5 rounded-xl ${m.sender === 'user' ? 'bg-brand-100/70 text-charcoal-900 ml-6' : 'bg-white border border-gray-200 text-gray-700 mr-6'}">
+                      <span class="font-bold uppercase text-[10px] block mb-0.5 ${m.sender === 'user' ? 'text-brand-700' : 'text-gray-500'}">
+                        ${m.sender === 'user' ? lead.customerName : 'BuildMitra Assistant'}
+                      </span>
+                      ${escapeHtml(m.text)}
+                    </div>
+                  `).join('') : '<p class="text-xs text-gray-500">No chat transcript attached.</p>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminCatalogueTab() {
+      const f = state.productForm;
+
+      return `
+        <div class="space-y-8">
+          <div>
+            <h1 class="font-display text-2xl font-bold text-charcoal-900">Product, Category & Brand Management</h1>
+            <p class="text-sm text-gray-500">Only products, prices, stock statuses, categories, and brands entered here appear on the public BuildMitra website.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Add / Edit Product Form -->
+            <div class="lg:col-span-5 bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h2 class="font-display font-bold text-lg text-charcoal-900">
+                  ${state.editingProductId ? 'Edit Product' : 'Add New Product'}
+                </h2>
+                ${state.editingProductId ? `
+                  <button onclick="cancelProductEdit()" class="text-xs font-semibold text-gray-500 hover:text-charcoal-900">Cancel Edit</button>
+                ` : ''}
+              </div>
+
+              <form onsubmit="handleSaveProduct(event)" class="space-y-3.5 text-sm">
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Product Name *</label>
+                  <input type="text" required value="${escapeHtml(f.name)}" oninput="state.productForm.name = this.value"
+                    placeholder="e.g., OPC 53 Grade Cement (50 kg)"
+                    class="w-full px-3.5 py-2 border border-gray-300 rounded-xl" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Category *</label>
+                    <select onchange="state.productForm.category = this.value" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+                      ${state.categories.map(c => `<option value="${escapeHtml(c.name)}" ${f.category === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Brand (Optional)</label>
+                    <select onchange="state.productForm.brand = this.value" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+                      <option value="">No Brand / Unbranded</option>
+                      ${state.brands.map(b => `<option value="${escapeHtml(b)}" ${f.brand === b ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Price (Leave blank if on enquiry)</label>
+                    <input type="text" value="${escapeHtml(f.price)}" oninput="state.productForm.price = this.value"
+                      placeholder="e.g., ₹390 / bag"
+                      class="w-full px-3.5 py-2 border border-gray-300 rounded-xl" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Stock Status (Optional)</label>
+                    <select onchange="state.productForm.stock = this.value" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+                      <option value="" ${f.stock === '' ? 'selected' : ''}>Hide Stock Status</option>
+                      <option value="In Stock" ${f.stock === 'In Stock' ? 'selected' : ''}>In Stock</option>
+                      <option value="Limited Stock" ${f.stock === 'Limited Stock' ? 'selected' : ''}>Limited Stock</option>
+                      <option value="Made to Order" ${f.stock === 'Made to Order' ? 'selected' : ''}>Made to Order</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Upload Product Image or Paste Image URL</label>
+                  <input type="file" accept="image/*" onchange="handleProductImageUpload(event)"
+                    class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-semibold hover:file:bg-brand-100 mb-2" />
+                  <input type="text" value="${escapeHtml(f.image)}" oninput="state.productForm.image = this.value"
+                    placeholder="Or paste image URL / data URI..."
+                    class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" />
+                </div>
+
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 rounded-xl transition">
+                  ${state.editingProductId ? 'Update Product' : 'Add Product to Catalogue'}
+                </button>
+              </form>
+
+              <!-- Manage Categories & Brands -->
+              <div class="pt-5 border-t border-gray-200 space-y-4">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-charcoal-900 mb-2">Add Product Category</h3>
+                  <div class="flex gap-2">
+                    <input type="text" value="${escapeHtml(state.newCategoryName)}" oninput="state.newCategoryName = this.value"
+                      placeholder="New category (e.g., TMT Steel)"
+                      class="flex-1 px-3 py-2 border border-gray-300 rounded-xl text-xs" />
+                    <button type="button" onclick="handleAddCategory()" class="px-3.5 py-2 bg-charcoal-900 text-white text-xs font-bold rounded-xl">Add</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-display font-bold text-sm text-charcoal-900 mb-2">Manage Brands</h3>
+                  <div class="flex gap-2 mb-2.5">
+                    <input type="text" value="${escapeHtml(state.newBrandName)}" oninput="state.newBrandName = this.value"
+                      placeholder="Add brand (e.g., JSW Steel)"
+                      class="flex-1 px-3 py-2 border border-gray-300 rounded-xl text-xs" />
+                    <button type="button" onclick="handleAddBrand()" class="px-3.5 py-2 bg-charcoal-900 text-white text-xs font-bold rounded-xl">Add</button>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${state.brands.map(b => `
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-medium text-charcoal-800">
+                        ${escapeHtml(b)}
+                        <button onclick="handleDeleteBrand('${escapeHtml(b)}')" class="text-red-500 hover:text-red-700 font-bold">×</button>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Existing Products List -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs">
+                <h2 class="font-display font-bold text-lg text-charcoal-900 mb-4">Published Showroom Products (${state.products.length})</h2>
+                <div class="divide-y divide-gray-100">
+                  ${state.products.map(p => `
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                      <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${escapeHtml(p.image || createProductIllustration('other'))}" alt="${escapeHtml(p.name)}"
+                             class="w-14 h-14 rounded-xl object-cover bg-charcoal-900 shrink-0 border border-gray-200" />
+                        <div class="min-w-0">
+                          <div class="font-bold text-sm text-charcoal-900 truncate">${escapeHtml(p.name)}</div>
+                          <div class="text-xs text-gray-500 flex flex-wrap gap-2 mt-0.5">
+                            <span class="font-semibold text-brand-600">${escapeHtml(p.category)}</span>
+                            ${p.brand ? `<span>• ${escapeHtml(p.brand)}</span>` : ''}
+                            <span>• ${p.price ? escapeHtml(p.price) : 'Price on Enquiry'}</span>
+                            ${p.stock ? `<span class="text-emerald-600 font-semibold">• ${escapeHtml(p.stock)}</span>` : ''}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="startEditProduct('${escapeHtml(p.id)}')"
+                          class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-charcoal-800">
+                          Edit
+                        </button>
+                        <button onclick="handleDeleteProduct('${escapeHtml(p.id)}')"
+                          class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-600">
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * EVENT HANDLERS & STATE MUTATORS
+     * =========================================================================
+     */
+    function selectCategoryFilter(cat) {
+      state.selectedCategoryFilter = cat;
+      render();
+      const el = document.getElementById('catalogue');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectBrandFilter(brand) {
+      state.selectedBrandFilter = state.selectedBrandFilter === brand ? 'All' : brand;
+      render();
+      const el = document.getElementById('catalogue');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateProductSearch(val) {
+      state.productSearchQuery = val;
+      render();
+    }
+
+    function resetCatalogueFilters() {
+      state.selectedCategoryFilter = 'All';
+      state.selectedBrandFilter = 'All';
+      state.productSearchQuery = '';
+      render();
+    }
+
+    function toggleChat(open) {
+      state.chatOpen = open;
+      render();
+      if (open) scrollChatToBottom();
+    }
+
+    function toggleEnquiryFormDrawer() {
+      state.showQuickLeadFields = !state.showQuickLeadFields;
+      render();
+    }
+
+    function updateLeadDraftField(field, value) {
+      state.leadDraft[field] = value;
+    }
+
+    function navigateToAdmin() {
+      state.currentView = state.isAdminAuthenticated ? 'admin-dashboard' : 'admin-login';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToPublic() {
+      state.currentView = 'public';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function fillDemoCredentials() {
+      const u = document.getElementById('admin-user-input');
+      const p = document.getElementById('admin-pass-input');
+      if (u) u.value = 'admin';
+      if (p) p.value = 'buildmitra123';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user-input')?.value.trim();
+      const pass = document.getElementById('admin-pass-input')?.value.trim();
+      if (user === 'admin' && pass === 'buildmitra123') {
+        state.isAdminAuthenticated = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        state.currentView = 'admin-dashboard';
+        showToast('Welcome back to BuildMitra Admin Dashboard!');
+        render();
+      } else {
+        showToast('Invalid credentials. Use admin / buildmitra123', 'error');
+      }
+    }
+
+    function handleAdminLogout() {
+      state.isAdminAuthenticated = false;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      state.currentView = 'public';
+      showToast('Logged out from Admin Dashboard.', 'info');
+      render();
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      render();
+    }
+
+    function openLeadDetails(leadId) {
+      state.selectedLeadId = leadId;
+      render();
+    }
+
+    function closeLeadDetails() {
+      state.selectedLeadId = null;
+      render();
+    }
+
+    function updateLeadStatus(leadId, newStatus) {
+      const idx = state.leads.findIndex(l => l.id === leadId);
+      if (idx >= 0) {
+        state.leads[idx].status = newStatus;
+        saveStore(STORAGE_KEYS.LEADS, state.leads);
+        showToast(`Lead status updated to "${newStatus}"`);
+        render();
+      }
+    }
+
+    function copyFollowUpMessage() {
+      const ta = document.getElementById('whatsapp-followup-text');
+      if (!ta) return;
+      navigator.clipboard.writeText(ta.value).then(() => {
+        showToast('WhatsApp follow-up message copied to clipboard!');
+      }).catch(() => {
+        ta.select();
+        document.execCommand('copy');
+        showToast('WhatsApp follow-up message copied!');
+      });
+    }
+
+    function launchFollowUpWhatsApp(phone) {
+      const ta = document.getElementById('whatsapp-followup-text');
+      const msg = ta ? ta.value : '';
+      window.open(buildWhatsAppUrl(phone, msg), '_blank', 'noopener,noreferrer');
+    }
+
+    function handleProductImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.productForm.image = reader.result;
+        showToast('Product image uploaded.');
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const f = state.productForm;
+      if (!f.name.trim()) return;
+
+      const catKey = f.category.toLowerCase().includes('cement') ? 'cement'
+        : f.category.toLowerCase().includes('pole') ? 'poles'
+        : f.category.toLowerCase().includes('electr') ? 'electrical'
+        : f.category.toLowerCase().includes('wire') ? 'wires'
+        : f.category.toLowerCase().includes('paint') ? 'paints'
+        : f.category.toLowerCase().includes('stone') ? 'stones'
+        : 'other';
+
+      const finalImage = f.image.trim() || createProductIllustration(catKey, '#F97316', f.category.toUpperCase());
+
+      if (state.editingProductId) {
+        const idx = state.products.findIndex(p => p.id === state.editingProductId);
+        if (idx >= 0) {
+          state.products[idx] = {
+            ...state.products[idx],
+            name: f.name.trim(),
+            category: f.category,
+            brand: f.brand.trim(),
+            price: f.price.trim(),
+            stock: f.stock,
+            image: finalImage
+          };
+        }
+        showToast('Product updated on public catalogue!');
+      } else {
+        state.products.unshift({
+          id: `prod-${Date.now()}`,
+          name: f.name.trim(),
+          category: f.category,
+          brand: f.brand.trim(),
+          price: f.price.trim(),
+          stock: f.stock,
+          image: finalImage
+        });
+        showToast('New product added to BuildMitra catalogue!');
+      }
+
+      saveStore(STORAGE_KEYS.PRODUCTS, state.products);
+      cancelProductEdit();
+    }
+
+    function startEditProduct(productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      state.editingProductId = p.id;
+      state.productForm = {
+        name: p.name,
+        category: p.category,
+        brand: p.brand || '',
+        price: p.price || '',
+        stock: p.stock || '',
+        image: p.image || ''
+      };
+      render();
+    }
+
+    function cancelProductEdit() {
+      state.editingProductId = null;
+      state.productForm = {
+        name: '',
+        category: state.categories[0]?.name || 'Cement',
+        brand: '',
+        price: '',
+        stock: '',
+        image: ''
+      };
+      render();
+    }
+
+    function handleDeleteProduct(productId) {
+      state.products = state.products.filter(p => p.id !== productId);
+      saveStore(STORAGE_KEYS.PRODUCTS, state.products);
+      showToast('Product removed from catalogue.', 'info');
+      render();
+    }
+
+    function handleAddCategory() {
+      const name = state.newCategoryName.trim();
+      if (!name) return;
+      if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Category already exists.', 'error');
+        return;
+      }
+      state.categories.push({
+        id: `cat-${Date.now()}`,
+        name,
+        description: `Quality ${name} materials available for residential and commercial construction.`,
+        icon: 'other'
+      });
+      saveStore(STORAGE_KEYS.CATEGORIES, state.categories);
+      state.newCategoryName = '';
+      showToast(`Category "${name}" added!`);
+      render();
+    }
+
+    function handleAddBrand() {
+      const brand = state.newBrandName.trim();
+      if (!brand) return;
+      if (state.brands.some(b => b.toLowerCase() === brand.toLowerCase())) {
+        showToast('Brand already exists.', 'error');
+        return;
+      }
+      state.brands.push(brand);
+      saveStore(STORAGE_KEYS.BRANDS, state.brands);
+      state.newBrandName = '';
+      showToast(`Brand "${brand}" added!`);
+      render();
+    }
+
+    function handleDeleteBrand(brandName) {
+      state.brands = state.brands.filter(b => b !== brandName);
+      saveStore(STORAGE_KEYS.BRANDS, state.brands);
+      showToast(`Brand "${brandName}" removed.`, 'info');
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * MAIN RENDER LOOP
+     * =========================================================================
+     */
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      if (state.currentView === 'admin-login') {
+        root.innerHTML = renderAdminLogin();
+      } else if (state.currentView === 'admin-dashboard') {
+        if (!state.isAdminAuthenticated) {
+          state.currentView = 'admin-login';
+          root.innerHTML = renderAdminLogin();
+        } else {
+          root.innerHTML = renderAdminDashboard();
+        }
+      } else {
+        root.innerHTML = renderPublicPage();
+      }
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
 </body>
 </html>
